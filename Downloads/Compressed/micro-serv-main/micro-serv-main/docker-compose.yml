@@ -1,0 +1,76 @@
+version: "3.9"
+
+services:
+  mongo-produit:
+    image: mongo:7
+    container_name: mongo-produit
+    command: ["mongod", "--port", "27017", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    networks:
+      - micro-net
+
+  mongo-commande:
+    image: mongo:7
+    container_name: mongo-commande
+    command: ["mongod", "--port", "27018", "--bind_ip_all"]
+    ports:
+      - "27018:27018"
+    networks:
+      - micro-net
+
+  service-discovery:
+    build: ./service-discovery
+    container_name: service-discovery
+    ports:
+      - "6002:6002"
+    networks:
+      - micro-net
+
+  produit-service:
+    build: ./produit-service
+    container_name: produit-service
+    ports:
+      - "5001:5001"
+    environment:
+      PORT: 5001
+      SERVICE_ADDRESS: "http://produit-service"
+      DISCOVERY_URL: "http://service-discovery:6002/register"
+    depends_on:
+      - service-discovery
+      - mongo-produit
+    networks:
+      - micro-net
+
+  commandes-service:
+    build: ./commande-service
+    container_name: commandes-service
+    ports:
+      - "5002:5002"
+    environment:
+      PORT: 5002
+      SERVICE_ADDRESS: "http://commandes-service"
+      DISCOVERY_URL: "http://service-discovery:6002/register"
+    depends_on:
+      - service-discovery
+      - mongo-commande
+    networks:
+      - micro-net
+
+  gateway:
+    build: ./gateway
+    container_name: api-gateway
+    ports:
+      - "7001:7001"
+    environment:
+      DISCOVERY_URL: "http://service-discovery:6002/services"
+    depends_on:
+      - service-discovery
+      - produit-service
+      - commandes-service
+    networks:
+      - micro-net
+
+networks:
+  micro-net:
+    driver: bridge

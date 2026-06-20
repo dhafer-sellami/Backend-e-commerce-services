@@ -1,0 +1,393 @@
+{
+  "info": {
+    "_postman_id": "c0d6c9b1-8e77-4e66-8a27-8d5bc2c8a001",
+    "name": "Microservices E-commerce",
+    "description": "Collection to test Produit-service and Commandes-service through the API Gateway.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Produits",
+      "item": [
+        {
+          "name": "Ajouter produit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Laptop\",\n  \"categorie\": \"Informatique\",\n  \"marque\": \"Dell\",\n  \"prix\": 2500,\n  \"stock\": 10,\n  \"disponible\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produits/ajouter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "ajouter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister produits",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/liste",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "liste"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Produit par id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/id/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "id",
+                "{{productId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechercher produit par nom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/recherche/nom/{{productName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "recherche",
+                "nom",
+                "{{productName}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechercher produit par categorie",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/recherche/categorie/{{categoryName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "recherche",
+                "categorie",
+                "{{categoryName}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verifier stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/stock/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "stock",
+                "{{productId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifier produit",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Laptop Pro\",\n  \"prix\": 3000,\n  \"stock\": 8,\n  \"disponible\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produits/modifier/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "modifier",
+                "{{productId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Supprimer produit",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/supprimer/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "supprimer",
+                "{{productId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Commandes",
+      "item": [
+        {
+          "name": "Ajouter commande",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientNom\": \"Ali\",\n  \"clientEmail\": \"ali@example.com\",\n  \"quantite\": 2,\n  \"prixTotal\": 5000,\n  \"adresseLivraison\": \"Tunis\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/commandes/ajouter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "commandes",
+                "ajouter"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Lister commandes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/commandes/liste",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "commandes",
+                "liste"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Commande par id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/commandes/id/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "commandes",
+                "id",
+                "{{orderId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechercher commande par client",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/commandes/recherche/client/{{clientName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "commandes",
+                "recherche",
+                "client",
+                "{{clientName}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechercher commande par email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/commandes/recherche/email/{{clientEmail}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "commandes",
+                "recherche",
+                "email",
+                "{{clientEmail}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifier commande",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientNom\": \"Ali Ben\",\n  \"quantite\": 3,\n  \"prixTotal\": 7500,\n  \"adresseLivraison\": \"Sousse\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/commandes/modifier/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "commandes",
+                "modifier",
+                "{{orderId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Supprimer commande",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/commandes/supprimer/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "commandes",
+                "supprimer",
+                "{{orderId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Gateway health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          }
+        },
+        {
+          "name": "Discovery services",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:6002/services",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "6002",
+              "path": [
+                "services"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:7001"
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "productName",
+      "value": "Laptop"
+    },
+    {
+      "key": "categoryName",
+      "value": "Informatique"
+    },
+    {
+      "key": "clientName",
+      "value": "Ali"
+    },
+    {
+      "key": "clientEmail",
+      "value": "ali@example.com"
+    }
+  ]
+}
